@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for Theme */
+:root {
+  --radar-bg: #0a0f1a;
+  --radar-surface: #151d2e;
+  --radar-border: #2a3a54;
+  --signal-green: #00ff88;
+  --warning-amber: #ffaa00;
+  --danger-red: #ff3366;
+  --plume-red: rgba(255, 51, 102, 0.35);
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--radar-bg);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--radar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--radar-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal-green);
+}
+
+/* Glassmorphism Utilities */
+@layer utilities {
+  .glass {
+    background: rgba(21, 29, 46, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(42, 58, 84, 0.5);
+  }
+
+  .glass-dark {
+    background: rgba(10, 15, 26, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(42, 58, 84, 0.3);
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 10px var(--signal-green), 0 0 20px var(--signal-green);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px var(--danger-red), 0 0 20px var(--danger-red);
+  }
+
+  .text-glow-amber {
+    text-shadow: 0 0 10px var(--warning-amber), 0 0 20px var(--warning-amber);
+  }
+
+  .border-glow-green {
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  }
+
+  .border-glow-red {
+    box-shadow: 0 0 10px rgba(255, 51, 102, 0.3), inset 0 0 10px rgba(255, 51, 102, 0.1);
+  }
+
+  /* Scan line effect for HUD feel */
+  .scanlines {
+    position: relative;
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px);
+    pointer-events: none;
+  }
+
+  /* Radar sweep gradient */
+  .radar-gradient {
+    background: conic-gradient(from 0deg,
+        transparent 0deg,
+        rgba(0, 255, 136, 0.3) 30deg,
+        transparent 60deg);
+  }
+}
+
+/* MapLibre Overrides */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(10, 15, 26, 0.8) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--signal-green) !important;
+}
+
+/* Custom Popup Styling */
+.maplibregl-popup-content,
+.custom-popup .maplibregl-popup-content {
+  background: var(--radar-surface) !important;
+  color: white !important;
+  border: 1px solid var(--radar-border) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  min-width: 200px;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--radar-surface) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: white !important;
+  font-size: 24px !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 28px !important;
+  padding: 0 !important;
+  right: 4px !important;
+  top: 4px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+  z-index: 10 !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  background: rgba(255, 51, 102, 0.3) !important;
+  color: #ff3366 !important;
+}
+
+/* Popup Content Styles */
+.popup-content {
+  padding: 16px;
+  padding-right: 40px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.popup-magnitude {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.popup-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.popup-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 4px 0;
+}
+
+.popup-details {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 8px;
+}
+
+.popup-details p {
+  margin: 4px 0;
+}
+
+.popup-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.badge-danger {
+  background: rgba(255, 51, 102, 0.2);
+  color: #ff3366;
+}
+
+.badge-warning {
+  background: rgba(255, 170, 0, 0.2);
+  color: #ffaa00;
+}
+
+.popup-warning {
+  margin-top: 12px;
+  padding: 8px;
+  background: rgba(255, 170, 0, 0.1);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 4px;
+  font-size: 10px;
+  color: #ffaa00;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+a,
+[role="button"] {
+  transition: all 0.2s ease-out;
+}
+
+/* Animation delays for staggered effects */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
